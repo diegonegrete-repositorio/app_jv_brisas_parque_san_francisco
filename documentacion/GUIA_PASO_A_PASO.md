@@ -104,6 +104,9 @@ y al entrar a `jvbparquesanfrancisco.cl` se abre directamente el ingreso
 > una sola vez: phpMyAdmin → clic en la base `jv_brisas_parque` → **Importar** →
 > elige el archivo → **Importar**. Hoy existe:
 > - `actualizacion_paso3_cuotas_y_pagos.sql` (permite anular pagos).
+> - `actualizacion_paso4_noticias.sql` (noticias fijadas, videos subidos y avisos por correo).
+>
+> Impórtalos en orden (primero el del paso 3 y luego el del paso 4).
 >
 > Si instalas desde cero con `estructura.sql`, no necesitas estos archivos.
 
@@ -156,7 +159,11 @@ en `almacenamiento/correos/`. Ábrelo con doble clic para verlo en el navegador.
 - **Eliminar socio**: se desactiva, no puede ingresar, y se conserva su historial.
 - **Socios eliminados**: lista aparte con botón **Reactivar** (vuelve con sus datos y su clave).
 - Generar **clave temporal** para socios sin correo que olvidaron su clave.
-- **Publicar noticias** con imagen y/o video de YouTube; eliminarlas.
+- **Publicar noticias** con imagen, video de YouTube o **video corto subido** (MP4/WEBM hasta 20 MB).
+- **Editar una noticia** ya publicada: cambiar texto, cambiar o quitar la imagen y el video.
+- **Fijar una noticia** arriba de todo (aparece con la etiqueta "Importante" para los socios).
+- **Avisar por correo** a todos los socios con correo cuando se publica (casilla al publicar o editar).
+- Lista de noticias con el **detalle de reacciones** (👍 ❤️ 👏) de cada una; eliminar noticias (también borra sus archivos).
 - **Generar las cuotas del mes** para todos los socios.
 - Detalle de cuotas **pagadas** y **pendientes**, con filtro por mes y socio.
 - **Exportar a Excel** · Botón rápido **Pagó en efectivo** por cuota.
@@ -333,6 +340,16 @@ funcionar en cPanel. Para que los correos no lleguen a "spam" se recomienda:
 - crear la casilla `no-responder@jvbparquesanfrancisco.cl` en el hosting;
 - más adelante, cambiar a envío por SMTP con la librería PHPMailer (se reemplaza solo el archivo `aplicacion/nucleo/Correo.php`).
 
+**Ojo con los avisos masivos** (noticias y recordatorios de deuda): muchos hostings
+limitan cuántos correos se envían por hora (por ejemplo 100 a 500). Con más de
+400 socios, conviene preguntar ese límite al contratar el hosting o usar un
+servicio de envío masivo (Brevo, Mailjet, Amazon SES) a través de SMTP.
+
+**Videos subidos:** XAMPP acepta archivos de hasta 40 MB, pero algunos hostings
+permiten menos. Si al subir un video aparece "El archivo es demasiado grande
+para el servidor", pide al hosting subir `upload_max_filesize` y `post_max_size`
+a 25M, o publica el video en YouTube y pega el enlace.
+
 ---
 
 ## 11. Tareas frecuentes
@@ -360,6 +377,15 @@ VALUES ('123456785', 'Nombre Presidente', 'correo@ejemplo.cl', 'PEGA_AQUI_LA_CLA
 Medio de pago = Efectivo → **Filtrar**. El total de arriba es lo que debería haber en caja.
 
 **Cambiar el monto de la cuota:** `configuracion.php` → `'monto_mensual'`, o al generar las cuotas del mes.
+
+**Guardar los cambios en GitHub:** en VS Code, ícono **Control de código fuente**
+(Ctrl+Shift+G) → escribe un mensaje corto (ej: "Paso 4: noticias") → **Commit** →
+**Sync Changes**. Tu `configuracion.php` nunca se sube (tiene claves); en GitHub
+queda `configuracion.ejemplo.php` para copiarlo en otro computador.
+
+**Avisar algo urgente (corte de agua, reunión):** Noticias → **Publicar noticia** →
+activar **Fijar arriba de todo** y **Avisar por correo** → **Publicar**. Cuando
+pase el aviso, en la lista de noticias presiona **Soltar**.
 
 **Ver errores:** `almacenamiento/registros/errores-php.log`.
 

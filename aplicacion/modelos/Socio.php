@@ -218,4 +218,10 @@ class Socio
     {
         BaseDatos::consultar('UPDATE recuperaciones_clave SET usado_en = NOW() WHERE id = ?', [$recuperacionId]);
     }
+
+    /** Socios activos que tienen correo (para avisos masivos, como una noticia nueva). */
+    public static function activosConCorreo(): array
+    {
+        return BaseDatos::filas("SELECT id, nombre, correo FROM socios WHERE activo = 1 AND correo IS NOT NULL AND correo <> '' ORDER BY nombre");
+    }
 }

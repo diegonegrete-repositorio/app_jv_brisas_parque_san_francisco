@@ -62,6 +62,9 @@ $enrutador->recibir('/administracion/socios/{id}/registrar-pago', [ControladorAd
 $enrutador->mostrar('/administracion/noticias',               [ControladorAdministracionNoticias::class, 'mostrar'], 'administrador');
 $enrutador->mostrar('/administracion/noticias/nueva',         [ControladorAdministracionNoticias::class, 'nueva'], 'administrador');
 $enrutador->recibir('/administracion/noticias/nueva',        [ControladorAdministracionNoticias::class, 'guardar'], 'administrador');
+$enrutador->mostrar('/administracion/noticias/{id}/editar',  [ControladorAdministracionNoticias::class, 'editar'], 'administrador');
+$enrutador->recibir('/administracion/noticias/{id}/editar',  [ControladorAdministracionNoticias::class, 'actualizar'], 'administrador');
+$enrutador->recibir('/administracion/noticias/{id}/fijar',   [ControladorAdministracionNoticias::class, 'fijar'], 'administrador');
 $enrutador->recibir('/administracion/noticias/{id}/eliminar',[ControladorAdministracionNoticias::class, 'eliminar'], 'administrador');
 
 // --- Administración: cuotas ---

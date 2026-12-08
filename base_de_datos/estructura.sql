@@ -56,11 +56,16 @@ CREATE TABLE noticias (
   contenido   TEXT         NOT NULL,
   imagen      VARCHAR(255) NULL COMMENT 'Nombre del archivo en publico/subidas/noticias',
   enlace_video   VARCHAR(255) NULL COMMENT 'Enlace de YouTube',
+  video_archivo  VARCHAR(255) NULL COMMENT 'Video subido (en publico/subidas/noticias)',
   autor_id    INT UNSIGNED NULL,
   publicada   TINYINT(1)   NOT NULL DEFAULT 1,
+  fijada      TINYINT(1)   NOT NULL DEFAULT 0 COMMENT '1 = se muestra siempre primero',
+  avisada_en  DATETIME     NULL COMMENT 'Cuándo se avisó por correo a los socios',
   creado_en   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en DATETIME  NULL ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (autor_id) REFERENCES socios(id) ON DELETE SET NULL,
-  INDEX indice_noticias_fecha (publicada, creado_en)
+  INDEX indice_noticias_fecha (publicada, creado_en),
+  INDEX indice_noticias_orden (publicada, fijada, creado_en)
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------

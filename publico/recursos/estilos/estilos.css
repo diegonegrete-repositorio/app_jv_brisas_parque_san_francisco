@@ -355,3 +355,6 @@ h2 { font-size: 1.45rem; }
     .fila-cuota .cuota-item { padding: .75rem; gap: .6rem; }
     .fila-cuota .cuota-item .periodo { font-size: 1.05rem; }
 }
+
+/* Noticia fijada: borde dorado para que destaque */
+.noticia-fijada { border: 2px solid var(--dorado-sol); }
