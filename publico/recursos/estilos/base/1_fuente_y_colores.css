@@ -62,6 +62,6 @@
 
 /* Tamaño de letra ajustable con los botones A− / A+ */
 html                       { font-size: 19px; }
-html[data-letra="chica"]   { font-size: 17px; }
-html[data-letra="grande"]  { font-size: 22px; }
-html[data-letra="enorme"]  { font-size: 25px; }
+html[data-letra="chica"]   { font-size: 16px; }
+html[data-letra="grande"]  { font-size: 23px; }
+html[data-letra="enorme"]  { font-size: 27px; }

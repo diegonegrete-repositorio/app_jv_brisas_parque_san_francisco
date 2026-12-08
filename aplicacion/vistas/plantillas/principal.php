@@ -49,8 +49,8 @@ $menu = $esAdministrador
 
         <div class="ms-auto d-flex align-items-center gap-2">
             <div class="tamano-letra" role="group" aria-label="Tamaño de la letra">
-                <button type="button" class="btn boton-claro" data-letra="menos" title="Letra más pequeña" aria-label="Letra más pequeña">A−</button>
-                <button type="button" class="btn boton-claro" data-letra="mas" title="Letra más grande" aria-label="Letra más grande">A+</button>
+                <button type="button" class="btn boton-claro" data-cambiar-letra="menos" title="Letra más pequeña" aria-label="Letra más pequeña">A−</button>
+                <button type="button" class="btn boton-claro" data-cambiar-letra="mas" title="Letra más grande" aria-label="Letra más grande">A+</button>
             </div>
             <?php if ($conectado): ?>
                 <form method="post" action="<?= direccion('/salir') ?>" class="d-none d-md-block">
@@ -78,6 +78,9 @@ $menu = $esAdministrador
         </nav>
     <?php endif; ?>
 </header>
+
+<!-- Aviso que aparece un momento al cambiar el tamaño de letra (lo leen también los lectores de pantalla) -->
+<div id="aviso-letra" class="aviso-letra" role="status" aria-live="polite"></div>
 
 <main id="contenido" class="container py-4">
     <?php require BASE_PATH . '/aplicacion/vistas/parciales/mensajes.php'; ?>

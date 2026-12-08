@@ -4,18 +4,42 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* --- Tamaño de letra (A− / A+), se recuerda en el navegador --- */
+    /* --- Tamaño de letra (A− / A+), se recuerda en el navegador ---
+       Ojo: se buscan solo los BOTONES con data-cambiar-letra. (Antes se buscaba
+       [data-letra], que también calzaba con la etiqueta <html> y deshacía el cambio). */
     const niveles = ['chica', 'normal', 'grande', 'enorme'];
-    document.querySelectorAll('[data-letra]').forEach((boton) => {
+    const nombresNiveles = { chica: 'Pequeña', normal: 'Normal', grande: 'Grande', enorme: 'Muy grande' };
+    const botonesLetra = document.querySelectorAll('button[data-cambiar-letra]');
+    const avisoLetra = document.getElementById('aviso-letra');
+    let esperaAviso;
+
+    const aplicarLetra = (nivel, avisar) => {
+        document.documentElement.dataset.letra = nivel;
+        localStorage.setItem('jv-letra', nivel);
+        // En el tamaño mínimo se desactiva A−, y en el máximo A+
+        botonesLetra.forEach((boton) => {
+            boton.disabled = boton.dataset.cambiarLetra === 'mas'
+                ? nivel === niveles[niveles.length - 1]
+                : nivel === niveles[0];
+        });
+        if (avisar && avisoLetra) {
+            avisoLetra.textContent = 'Tamaño de letra: ' + nombresNiveles[nivel];
+            avisoLetra.classList.add('visible');
+            clearTimeout(esperaAviso);
+            esperaAviso = setTimeout(() => avisoLetra.classList.remove('visible'), 1800);
+        }
+    };
+
+    botonesLetra.forEach((boton) => {
         boton.addEventListener('click', () => {
-            const actual = niveles.indexOf(document.documentElement.dataset.letra || 'normal');
-            const nuevo = boton.dataset.letra === 'mas'
+            const actual = Math.max(0, niveles.indexOf(document.documentElement.dataset.letra || 'normal'));
+            const nuevo = boton.dataset.cambiarLetra === 'mas'
                 ? Math.min(actual + 1, niveles.length - 1)
                 : Math.max(actual - 1, 0);
-            document.documentElement.dataset.letra = niveles[nuevo];
-            localStorage.setItem('jv-letra', niveles[nuevo]);
+            aplicarLetra(niveles[nuevo], true);
         });
     });
+    aplicarLetra(document.documentElement.dataset.letra || 'normal', false);
 
     /* --- Mostrar / ocultar clave --- */
     document.querySelectorAll('[data-ver-clave]').forEach((boton) => {
