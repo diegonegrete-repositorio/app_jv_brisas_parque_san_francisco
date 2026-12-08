@@ -1,0 +1,26 @@
+# --- Archivos que NO se suben a GitHub ---
+
+# Configuración real: tiene claves de la base de datos y de Flow.
+# En GitHub va solo configuracion.ejemplo.php
+/aplicacion/configuracion/configuracion.php
+
+# Correos de prueba, registros de errores e imágenes subidas por la directiva
+/almacenamiento/correos/*.html
+/almacenamiento/registros/*.log
+/publico/subidas/noticias/*
+!/publico/subidas/noticias/.gitkeep
+
+# Archivos sueltos de trabajo en la raíz (logos e imágenes originales)
+/*.png
+/*.jpg
+/*.jpeg
+
+# Respaldos de la base de datos con datos reales de los socios
+*.respaldo.sql
+/respaldos/
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

@@ -1,0 +1,26 @@
+<?php
+/**
+ * Muestra una vista (archivo de aplicacion/vistas) dentro de la plantilla general.
+ */
+class Vista
+{
+    public static function mostrar(string $vista, array $datos = [], string $plantilla = 'principal'): void
+    {
+        extract($datos, EXTR_SKIP);
+
+        ob_start();
+        require BASE_PATH . "/aplicacion/vistas/$vista.php";
+        $contenido = ob_get_clean();
+
+        require BASE_PATH . "/aplicacion/vistas/plantillas/$plantilla.php";
+    }
+
+    /** Devuelve el HTML de una vista como texto (útil para correos). */
+    public static function texto(string $vista, array $datos = []): string
+    {
+        extract($datos, EXTR_SKIP);
+        ob_start();
+        require BASE_PATH . "/aplicacion/vistas/$vista.php";
+        return ob_get_clean();
+    }
+}

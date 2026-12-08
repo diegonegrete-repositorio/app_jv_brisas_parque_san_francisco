@@ -1,0 +1,13 @@
+# ------------------------------------------------------------------
+# Redirige todo a la carpeta publico/.
+# Así nadie puede abrir desde el navegador las carpetas aplicacion/, base_de_datos/
+# ni almacenamiento/ (configuración, claves, correos de prueba).
+# En el hosting lo ideal es apuntar el dominio directo a publico/;
+# si no se puede, este archivo hace el trabajo.
+# ------------------------------------------------------------------
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !/publico/
+    RewriteRule ^(.*)$ publico/$1 [L]
+</IfModule>
