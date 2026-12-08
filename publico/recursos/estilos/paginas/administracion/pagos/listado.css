@@ -1,0 +1,8 @@
+/* ==================================================================
+   Página: aplicacion/vistas/administracion/pagos/listado.php
+   Se carga solo en esta página, después de los estilos de la carpeta base.
+   ================================================================== */
+
+/* Pagos anulados y acciones delicadas */
+.fila-anulada td { color: var(--texto-suave); }
+.fila-anulada td strong { text-decoration: line-through; }

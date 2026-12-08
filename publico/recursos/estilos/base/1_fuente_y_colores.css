@@ -1,0 +1,67 @@
+/* ==================================================================
+   BASE 1 · Letra y paleta de colores
+   Se carga en todas las páginas. Aquí se cambia un color para toda la app.
+   ================================================================== */
+
+/* Letra "Atkinson Hyperlegible": diseñada para personas con baja visión */
+@font-face {
+    font-family: "Atkinson Hyperlegible";
+    src: url("../../librerias/fuente/atkinson-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Atkinson Hyperlegible";
+    src: url("../../librerias/fuente/atkinson-700.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    /* ============================================================
+       PALETA DE COLORES DE LA JUNTA (tomada del logo)
+       ------------------------------------------------------------
+       1. Verde bosque    #1A4B20  letras y anillo del logo → títulos, encabezado
+       2. Verde hoja      #1E7B34  copa del árbol           → botones principales
+       3. Celeste cielo   #A9E9FE  cielo del logo           → fondos y saludos
+       4. Azul cordillera #4A6A92  montaña del logo         → enlaces y detalles
+       5. Café tronco     #97500F  tronco del árbol         → montos y avisos
+          + Dorado sol    #F2A541  acento cálido            → botón "Pagar"
+       Todos los textos cumplen contraste alto (WCAG AA o más).
+       ============================================================ */
+    --verde-bosque:    #1a4b20;
+    --verde-hoja:      #1e7b34;
+    --verde-claro:     #e3f3e6;
+    --celeste-cielo:   #a9e9fe;
+    --celeste-claro:   #e6f7fd;
+    --azul-cordillera: #4a6a92;
+    --cafe-tronco:     #97500f;
+    --cafe-claro:      #fdf1e3;
+    --dorado-sol:      #f2a541;
+    --dorado-oscuro:   #e0902a;
+
+    /* Nombres de uso (así es fácil cambiar un color en un solo lugar) */
+    --verde:        var(--verde-hoja);
+    --verde-oscuro: var(--verde-bosque);
+    --fondo:        #f4f8f3;
+    --texto:        #1b2a1e;
+    --texto-suave:  #4a5a4d;
+    --borde:        #d3e0d5;
+    --radio:        18px;
+
+    --bs-primary: var(--verde);
+    --bs-primary-rgb: 30, 123, 52;
+    --bs-body-font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --bs-body-color: var(--texto);
+    --bs-body-bg: var(--fondo);
+    --bs-link-color: var(--azul-cordillera);
+    --bs-link-color-rgb: 74, 106, 146;
+    --bs-link-hover-color-rgb: 26, 75, 32;
+    --bs-link-hover-color: var(--verde-bosque);
+}
+
+/* Tamaño de letra ajustable con los botones A− / A+ */
+html                       { font-size: 19px; }
+html[data-letra="chica"]   { font-size: 17px; }
+html[data-letra="grande"]  { font-size: 22px; }
+html[data-letra="enorme"]  { font-size: 25px; }

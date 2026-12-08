@@ -27,7 +27,8 @@ $menu = $esAdministrador
     <!-- Librerías guardadas dentro del proyecto (funcionan sin internet) -->
     <link rel="stylesheet" href="<?= recurso('librerias/bootstrap/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= recurso('librerias/iconos/bootstrap-icons.min.css') ?>">
-    <link rel="stylesheet" href="<?= recurso('estilos/estilos.css') ?>">
+    <!-- Estilos: los comunes (carpeta base) y el propio de esta página (carpeta paginas) -->
+<?= $hojasDeEstilo ?>
     <script>
         // Aplica el tamaño de letra elegido antes de dibujar la página
         document.documentElement.dataset.letra = localStorage.getItem('jv-letra') || 'normal';
@@ -42,8 +43,7 @@ $menu = $esAdministrador
         <a href="<?= direccion('/') ?>" class="marca text-decoration-none">
             <img src="<?= recurso('imagenes/logo_junta.png') ?>" alt="" width="56" height="56">
             <span>
-                <strong>Brisas del Parque</strong>
-                <small>Junta de Vecinos · San Francisco</small>
+                <strong>Junta de Vecinos, <span class="text-nowrap">Brisas del Parque</span> <span class="text-nowrap">San Francisco</span></strong>
             </span>
         </a>
 

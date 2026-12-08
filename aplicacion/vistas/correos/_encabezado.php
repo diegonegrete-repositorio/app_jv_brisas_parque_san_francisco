@@ -13,7 +13,7 @@
 <tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #d3e0d5">
 <tr><td style="background:#1a4b20;color:#ffffff;padding:20px 28px">
-    <div style="font-size:20px;font-weight:bold">Junta de Vecinos Brisas del Parque</div>
-    <div style="font-size:14px;opacity:.9">San Francisco · <?= escapar(configuracion('aplicacion.comuna')) ?></div>
+    <div style="font-size:20px;font-weight:bold">Junta de Vecinos, Brisas del Parque San Francisco</div>
+    <div style="font-size:14px;opacity:.9"><?= escapar(configuracion('aplicacion.comuna')) ?></div>
 </td></tr>
 <tr><td style="padding:28px">

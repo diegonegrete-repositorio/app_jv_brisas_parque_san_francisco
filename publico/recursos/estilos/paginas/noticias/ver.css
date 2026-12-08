@@ -1,0 +1,22 @@
+/* ==================================================================
+   Página: aplicacion/vistas/noticias/ver.php
+   Se carga solo en esta página, después de los estilos de la carpeta base.
+   ================================================================== */
+
+/* Texto, video y reacciones de la noticia */
+.noticia-contenido { font-size: 1.1rem; white-space: pre-line; }
+
+.video-contenedor { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radio); overflow: hidden; }
+.video-contenedor iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.reacciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+.boton-reaccion {
+    border: 2px solid var(--borde);
+    background: #fff;
+    border-radius: 99px;
+    padding: .55rem 1.1rem;
+    font-size: 1.05rem;
+    display: inline-flex; align-items: center; gap: .5rem;
+}
+.boton-reaccion .emoji { font-size: 1.5rem; line-height: 1; }
+.boton-reaccion.marcada { border-color: var(--verde); background: var(--verde-claro); }

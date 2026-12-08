@@ -21,6 +21,29 @@ function direccion(string $ruta = '/'): string
     return rtrim(configuracion('aplicacion.direccion'), '/') . '/' . ltrim($ruta, '/');
 }
 
+/**
+ * Etiquetas <link> de los estilos de una página.
+ * Primero los comunes (publico/recursos/estilos/base/, en orden 1, 2, 3, 4)
+ * y después el propio de la página: paginas/<misma ruta que la vista>.css
+ * Ejemplo: la vista administracion/socios/ficha usa paginas/administracion/socios/ficha.css
+ */
+function hojas_de_estilo(string $vista): string
+{
+    $carpeta = BASE_PATH . '/publico/recursos/estilos/';
+    $archivos = glob($carpeta . 'base/*.css') ?: [];
+    sort($archivos);
+    if (is_file($carpeta . "paginas/$vista.css")) {
+        $archivos[] = $carpeta . "paginas/$vista.css";
+    }
+
+    $etiquetas = '';
+    foreach ($archivos as $archivo) {
+        $ruta = 'estilos/' . substr($archivo, strlen($carpeta));
+        $etiquetas .= '    <link rel="stylesheet" href="' . escapar(recurso($ruta)) . "\">\n";
+    }
+    return $etiquetas;
+}
+
 /** Dirección a un archivo de publico/recursos */
 function recurso(string $ruta): string
 {

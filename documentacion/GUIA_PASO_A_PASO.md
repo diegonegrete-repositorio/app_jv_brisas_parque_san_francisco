@@ -39,7 +39,9 @@ App_junta_de_vecinos/
 │   ├── .htaccess              ← hace que las direcciones queden limpias
 │   ├── manifest.webmanifest   ← permite "instalar" la app en el celular
 │   ├── recursos/
-│   │   ├── estilos/estilos.css        ← colores y diseño de la junta
+│   │   ├── estilos/                   ← diseño (ver punto 4.2)
+│   │   │   ├── base/                  ← lo común a todas las páginas (colores, encabezado…)
+│   │   │   └── paginas/               ← un CSS por cada página PHP, con la misma ruta
 │   │   ├── javascript/aplicacion.js   ← funciones del navegador
 │   │   ├── imagenes/              ← logo de la junta e íconos para el celular
 │   │   └── librerias/                 ← Bootstrap, íconos y letra (no modificar)
@@ -198,9 +200,34 @@ en `almacenamiento/correos/`. Ábrelo con doble clic para verlo en el navegador.
 | Café tronco | `#97500F` | Montos pendientes y avisos |
 | Dorado sol | `#F2A541` | Botón "Pagar" (acento) |
 
-Los colores están definidos una sola vez al inicio de
-`publico/recursos/estilos/estilos.css` (sección `:root`). Para cambiar un color
-en toda la app basta con cambiarlo ahí.
+Los colores están definidos una sola vez en
+`publico/recursos/estilos/base/1_fuente_y_colores.css` (sección `:root`). Para
+cambiar un color en toda la app basta con cambiarlo ahí.
+
+## 4.2 Estilos: un CSS por página
+
+Cada página PHP tiene su propio archivo CSS, **con la misma ruta**:
+
+| Página (vista PHP) | Su CSS |
+|---|---|
+| `aplicacion/vistas/administracion/socios/ficha.php` | `publico/recursos/estilos/paginas/administracion/socios/ficha.css` |
+| `aplicacion/vistas/noticias/ver.php` | `publico/recursos/estilos/paginas/noticias/ver.css` |
+| `aplicacion/vistas/acceso/ingresar.php` | `publico/recursos/estilos/paginas/acceso/ingresar.css` |
+
+La app carga en cada página, en este orden:
+
+1. `base/1_fuente_y_colores.css` — letra y paleta de colores.
+2. `base/2_general.css` — cuerpo, títulos, botones, tarjetas, formularios, tablas, impresión.
+3. `base/3_encabezado_y_pie.css` — encabezado con el logo, menús y pie.
+4. `base/4_componentes.css` — piezas que aparecen en **varias** páginas (cifras,
+   estados de cuota, lista de cuotas, tarjeta de noticia…). Están aquí para no
+   repetirlas: si se cambian, cambian en todas las páginas que las usan.
+5. `paginas/<ruta de la vista>.css` — solo lo de esa página.
+
+**Regla:** si un estilo se usa en una sola página, va en el CSS de esa página.
+Si se usa en dos o más, va en `base/4_componentes.css`. Al crear una página
+nueva, crea también su CSS con la misma ruta (la app lo carga sola; si no existe,
+la página igual funciona con los estilos de `base/`).
 
 ## 5. (Opcional) Ver la app en la raíz, como en internet
 
@@ -253,7 +280,8 @@ Supongamos que quieres una página **"Contacto de la directiva"** en `/contacto`
    }
    ```
 3. **Vista** — crea `aplicacion/vistas/socio/contacto.php` con el HTML (usa las clases `tarjeta`, `btn btn-primary`, etc.).
-4. **Menú** (opcional) — agrega el enlace en `aplicacion/vistas/plantillas/principal.php`, en la lista `$menu`.
+4. **Estilos** (opcional) — crea `publico/recursos/estilos/paginas/socio/contacto.css` con lo propio de esa página.
+5. **Menú** (opcional) — agrega el enlace en `aplicacion/vistas/plantillas/principal.php`, en la lista `$menu`.
 
 Reglas que conviene mantener:
 - Mostrar texto siempre con `escapar(...)` (evita ataques).

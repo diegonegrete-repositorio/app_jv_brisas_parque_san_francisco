@@ -1,0 +1,14 @@
+/* ==================================================================
+   Página: aplicacion/vistas/administracion/socios/ficha.php
+   Se carga solo en esta página, después de los estilos de la carpeta base.
+   ================================================================== */
+
+/* Ficha del socio: cada cuota con su botón de eliminar al lado, sin salirse en celulares */
+.fila-cuota .cuota-item { min-width: 0; }
+.fila-cuota > .btn { flex-shrink: 0; }
+.fila-cuota .cuota-item > div:not(.monto) { min-width: 0; }
+.fila-cuota .cuota-item .monto { white-space: nowrap; }
+@media (max-width: 575.98px) {
+    .fila-cuota .cuota-item { padding: .75rem; gap: .6rem; }
+    .fila-cuota .cuota-item .periodo { font-size: 1.05rem; }
+}

@@ -6,6 +6,9 @@ class Vista
 {
     public static function mostrar(string $vista, array $datos = [], string $plantilla = 'principal'): void
     {
+        // Estilos comunes + el CSS propio de esta página (se usan en la plantilla)
+        $hojasDeEstilo = hojas_de_estilo($vista);
+
         extract($datos, EXTR_SKIP);
 
         ob_start();

@@ -1,0 +1,12 @@
+/* ==================================================================
+   Página: aplicacion/vistas/socio/comprobante.php
+   Se carga solo en esta página, después de los estilos de la carpeta base.
+   ================================================================== */
+
+/* Comprobante e impresión */
+.comprobante { max-width: 720px; margin: 0 auto; }
+.comprobante .sello { border: 3px dashed var(--verde); border-radius: var(--radio); }
+.comprobante .sello.anulado { border-color: #b42318; background: #fde2e1; color: #8a1c14; }
+
+/* Formulario para anular el pago (solo directiva) */
+.borde-peligro { border: 2px solid #b42318; }

@@ -1,0 +1,85 @@
+/* ==================================================================
+   BASE 2 · Estilos generales
+   Se carga en todas las páginas: cuerpo, títulos, botones, tarjetas,
+   formularios, tablas e impresión. Pensado para adultos mayores.
+   ================================================================== */
+
+body {
+    line-height: 1.6;
+    background: linear-gradient(180deg, var(--celeste-claro) 0, var(--fondo) 420px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main { flex: 1; }
+body.con-sesion { padding-bottom: 0; }
+
+h1, h2, h3 { font-weight: 700; color: var(--verde-oscuro); line-height: 1.25; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.45rem; }
+
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+    outline: 4px solid var(--dorado-sol) !important;
+    outline-offset: 2px;
+}
+
+.saltar-contenido {
+    position: absolute; left: -999px; top: 0; z-index: 2000;
+    background: var(--dorado-sol); color: #000; padding: .6rem 1rem; font-weight: 700;
+}
+.saltar-contenido:focus { left: 1rem; }
+
+/* ---------------- Componentes ---------------- */
+.btn { border-radius: 14px; font-weight: 700; padding: .65rem 1.3rem; }
+.btn-lg { padding: .9rem 1.6rem; font-size: 1.15rem; }
+.btn-primary { background: var(--verde); border-color: var(--verde); }
+.btn-primary:hover, .btn-primary:focus { background: var(--verde-oscuro); border-color: var(--verde-oscuro); }
+.btn-outline-primary { color: var(--verde); border: 2px solid var(--verde); }
+.btn-outline-primary:hover { background: var(--verde); border-color: var(--verde); }
+.boton-destacado { background: var(--dorado-sol); color: #2b1a00; border: 0; }
+.boton-destacado:hover { background: var(--dorado-oscuro); color: #000; }
+
+.tarjeta {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: 0 6px 20px rgba(18, 61, 41, .06);
+    padding: 1.5rem;
+}
+
+.form-label { font-weight: 700; margin-bottom: .35rem; }
+.form-control, .form-select {
+    font-size: 1.05rem;
+    border: 2px solid #9fb3a3;
+    border-radius: 12px;
+    padding: .7rem .9rem;
+    min-height: 52px;
+}
+.form-control:focus, .form-select:focus { border-color: var(--verde); box-shadow: 0 0 0 .25rem rgba(30,123,52,.2); }
+.form-text { color: var(--texto-suave); font-size: .9rem; }
+.form-check-input { width: 1.6em; height: 1.6em; border: 2px solid #7d8a81; }
+.form-check-input:checked { background-color: var(--verde); border-color: var(--verde); }
+
+.alerta-grande { font-size: 1.05rem; border-radius: 14px; border-width: 2px; }
+
+/* Tablas */
+.table { font-size: .95rem; }
+.table thead th { background: var(--verde-claro); color: var(--verde-oscuro); white-space: nowrap; }
+.table td, .table th { padding: .8rem; vertical-align: middle; }
+
+/* Paginación con los colores de la junta */
+.pagination {
+    --bs-pagination-color: var(--verde);
+    --bs-pagination-hover-color: var(--verde-bosque);
+    --bs-pagination-active-bg: var(--verde);
+    --bs-pagination-active-border-color: var(--verde);
+}
+.btn { white-space: nowrap; }
+
+/* Impresión: se ocultan menús y botones */
+@media print {
+    .encabezado, .pie, .menu-inferior, .no-imprimir, .alert { display: none !important; }
+    body { background: #fff; }
+    .tarjeta { box-shadow: none; border: 1px solid #999; }
+}
